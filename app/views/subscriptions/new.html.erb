@@ -1,0 +1,8 @@
+<p><%= t("subscriptions.new.intro") %></p>
+
+<%= form_with url: subscriptions_path, class: "subscribe" do |form| %>
+  <%= form.label :email, t("subscriptions.new.email"), class: "visually-hidden" %>
+  <%= form.email_field :email, required: true, placeholder: t("subscriptions.new.email"), autocomplete: "email" %>
+  <%= form.text_field :website, class: "visually-hidden", tabindex: -1, autocomplete: "off", aria: { hidden: true } %>
+  <%= form.submit t("subscriptions.new.submit") %>
+<% end %>

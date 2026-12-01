@@ -1,0 +1,10 @@
+<% @posts.each do |post| %>
+<%= post.title %>
+<%= post.url %>
+
+<%= post.summary %>
+
+<% end %>
+--
+<%= t("subscriber_mailer.digest.footer", site: Rails.configuration.x.site_name) %>
+<%= t("subscriber_mailer.digest.unsubscribe") %>: <%= @unsubscribe_url %>

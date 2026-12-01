@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title type="html">Alessandro Rodi's Blog</title>
+  <id>https://coorasse.com/feed.xml</id>
+  <updated>2026-10-13T00:00:00+00:00</updated>
+  <entry>
+    <title type="html">KidsOS</title>
+    <link href="https://coorasse.com/blog/kidsos/" rel="alternate" type="text/html" title="KidsOS" />
+    <published>2026-10-13T00:00:00+00:00</published>
+    <id>https://coorasse.com/blog/kidsos</id>
+    <summary type="html">&lt;p&gt;An operating system for &lt;strong&gt;kids&lt;/strong&gt;.&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title type="html">The homework machine</title>
+    <link href="https://coorasse.com/blog/the-homework-machine/" rel="alternate" type="text/html" title="The homework machine" />
+    <published>2026-09-01T00:00:00+00:00</published>
+    <id>https://coorasse.com/blog/the-homework-machine</id>
+    <summary type="html">&lt;p&gt;Homework, automated.&lt;/p&gt;</summary>
+  </entry>
+</feed>

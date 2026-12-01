@@ -1,0 +1,3 @@
+<p><%= t("unsubscriptions.show.intro", email: @subscriber.email) %></p>
+
+<%= button_to t("unsubscriptions.show.submit"), unsubscription_path(token: params[:token]) %>

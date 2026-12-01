@@ -1,0 +1,37 @@
+en:
+  confirmations:
+    create:
+      success: "You're subscribed. See you in the morning!"
+    show:
+      intro: "Confirm that %{email} should receive new posts by email."
+      submit: "Confirm subscription"
+  subscriber_mailer:
+    confirmation:
+      cta: "Confirm your subscription"
+      ignore: "If you didn't ask for this, just ignore this email."
+      intro: "Please confirm that you want to receive new posts from %{site} by email."
+      subject: "Confirm your subscription to %{site}"
+    digest:
+      footer: "You receive this email because you subscribed to %{site}."
+      footer_html: "You receive this email because you subscribed to %{site}."
+      read_more: "Read more"
+      subject:
+        one: "New post on %{site}"
+        other: "%{count} new posts on %{site}"
+      unsubscribe: "Unsubscribe"
+  subscriber_token:
+    invalid: "This link is invalid or has expired."
+  subscriptions:
+    create:
+      invalid: "Please enter a valid email address."
+      success: "Almost done! Check your inbox and confirm your subscription."
+    new:
+      email: "Your email address"
+      intro: "Receive new posts by email. One message in the morning, only when something new was published."
+      submit: "Subscribe"
+  unsubscriptions:
+    create:
+      success: "You have been unsubscribed. Your email address has been deleted."
+    show:
+      intro: "Stop sending new posts to %{email}?"
+      submit: "Unsubscribe"
