@@ -82,6 +82,10 @@ button {
   border-color: var(--color-accent);
 }
 
+.cf-turnstile {
+  flex-basis: 100%;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

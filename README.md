@@ -23,8 +23,10 @@ Each instance serves a single blog: you deploy your own copy.
 ## How it works
 
 1. A plain HTML form on your blog posts the email address to `/subscriptions`.
-   A honeypot field and rate limiting keep bots away.
+   A honeypot field, rate limiting and, if you want, [Cloudflare Turnstile](#protect-the-form-with-turnstile) keep
+   bots away.
 2. The reader gets an email with a link to confirm the address (double opt-in). The link is valid for two days.
+   The same address gets at most one confirmation email per day.
 3. A recurring job fetches your feed every morning and stores the new posts.
 4. Confirmed subscribers get one email with the title, a short summary and the link of each new post.
    With a single new post, its title is the subject of the email.
@@ -32,6 +34,8 @@ Each instance serves a single blog: you deploy your own copy.
    Unsubscribing deletes the email address from the database.
 
 On the very first run the posts already in the feed are only recorded, so nobody receives your whole archive.
+
+Addresses that are not confirmed within 30 days are deleted.
 
 ## Add the form to your blog
 
@@ -48,6 +52,29 @@ The `website` field is the honeypot: people don't see it, bots fill it in and ge
 
 You can also link directly to `https://morning-post.example.com`, which shows the same form.
 
+### Protect the form with Turnstile
+
+Anyone can type any address in the form, so without protection bots can use it to send confirmation emails to
+strangers. [Cloudflare Turnstile](https://www.cloudflare.com/application-services/products/turnstile/) is a free
+check that stops most of them.
+
+1. Create a Turnstile widget in the Cloudflare dashboard. Add the hostname of your blog and the hostname of Morning
+   Post to it.
+2. Set `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` on Morning Post.
+3. Add the script and the widget to the form on your blog:
+
+```html
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<form action="https://morning-post.example.com/subscriptions" method="post">
+  <!-- the same fields as above -->
+  <div class="cf-turnstile" data-sitekey="your-site-key"></div>
+  <button type="submit">Subscribe</button>
+</form>
+```
+
+Once the secret key is set, subscriptions without a valid Turnstile answer are rejected.
+
 ## Configuration
 
 Everything is configured with environment variables:
@@ -57,7 +84,7 @@ Everything is configured with environment variables:
 | `FEED_URL`            | Your blog's RSS or Atom feed                       | `https://example.com/feed.xml`   |
 | `SITE_NAME`           | Your blog's name, used in pages and emails         | `My Blog`                        |
 | `SITE_URL`            | Your blog's URL                                    | `https://example.com`            |
-| `APP_HOST`            | The host where Morning Post runs                   | `morning-post.example.com`       |
+| `APP_HOST`            | The host where Morning Post runs, others are blocked | `morning-post.example.com`     |
 | `MAIL_FROM`           | Sender address                                     | `My Blog <blog@example.com>`     |
 | `SMTP_ADDRESS`        | SMTP server                                        | `smtp.resend.com`                |
 | `SMTP_PORT`           | SMTP port, defaults to 587                         | `587`                            |
@@ -66,6 +93,8 @@ Everything is configured with environment variables:
 | `DELIVERY_SCHEDULE`   | When to check the feed, defaults to 7am in Zurich  | `every day at 7am Europe/Zurich` |
 | `SECRET_KEY_BASE`     | Rails secret, generate one with `bin/rails secret` |                                  |
 | `SOLID_QUEUE_IN_PUMA` | Run the background jobs inside the web process     | `true`                           |
+| `TURNSTILE_SITE_KEY`  | Cloudflare Turnstile site key, optional            |                                  |
+| `TURNSTILE_SECRET_KEY`| Cloudflare Turnstile secret key, optional          |                                  |
 
 Any SMTP provider works (Resend, Postmark, Amazon SES, Mailgun, ...). Make sure SPF, DKIM and DMARC are set up for the
 domain of `MAIL_FROM`, otherwise your emails will end up in spam.

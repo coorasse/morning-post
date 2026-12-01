@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_15_054959) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_073639) do
   create_table "letter_thief_email_messages", force: :cascade do |t|
     t.text "to"
     t.text "from"
@@ -45,6 +45,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_15_054959) do
     t.datetime "confirmed_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "confirmation_sent_at"
     t.index ["email"], name: "index_subscribers_on_email", unique: true
   end
 end
