@@ -37,6 +37,8 @@ Rails.application.configure do
   # Set localhost to be used by links generated in mailer templates.
   config.action_mailer.default_url_options = { host: "morning-post.localhost", port: 3000 }
   config.action_mailer.delivery_method = :letter_thief
+  # The letter_thief pages use inline scripts, which the content security policy blocks.
+  config.to_prepare { LetterThief::ApplicationController.content_security_policy false }
 
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log

@@ -23,6 +23,7 @@ en:
     invalid: "This link is invalid or has expired."
   subscriptions:
     create:
+      challenge_failed: "We could not check that you are a person. Please try again."
       invalid: "Please enter a valid email address."
       success: "Almost done! Check your inbox and confirm your subscription."
     new:

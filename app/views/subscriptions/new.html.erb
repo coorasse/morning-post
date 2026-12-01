@@ -5,4 +5,8 @@
   <%= form.email_field :email, required: true, placeholder: t("subscriptions.new.email"), autocomplete: "email" %>
   <%= form.text_field :website, class: "visually-hidden", tabindex: -1, autocomplete: "off", aria: { hidden: true } %>
   <%= form.submit t("subscriptions.new.submit") %>
+  <% if Turnstile.enabled? %>
+    <% content_for :head, javascript_include_tag("https://challenges.cloudflare.com/turnstile/v0/api.js", async: true, defer: true) %>
+    <%= tag.div class: "cf-turnstile", data: { sitekey: Rails.configuration.x.turnstile_site_key } %>
+  <% end %>
 <% end %>

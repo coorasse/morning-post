@@ -25,6 +25,21 @@ RSpec.describe SubscriptionsController do
       expect { post subscriptions_path, params: { email: "reader@example.com" } }.not_to have_enqueued_mail
     end
 
+    it "does not send the confirmation twice in a row" do
+      post subscriptions_path, params: { email: "reader@example.com" }
+
+      expect { post subscriptions_path, params: { email: "reader@example.com" } }.not_to have_enqueued_mail
+    end
+
+    it "rejects the subscription when the Turnstile check fails" do
+      Rails.configuration.x.turnstile_secret_key = "secret"
+
+      expect { post subscriptions_path, params: { email: "reader@example.com" } }.not_to change(Subscriber, :count)
+      expect(flash[:alert]).to eq("We could not check that you are a person. Please try again.")
+    ensure
+      Rails.configuration.x.turnstile_secret_key = nil
+    end
+
     it "ignores bots filling in the honeypot" do
       expect { post subscriptions_path, params: { email: "bot@example.com", website: "spam" } }
         .not_to change(Subscriber, :count)

@@ -39,6 +39,8 @@ module MorningPost
     config.x.feed_url = ENV.fetch("FEED_URL", "https://example.com/feed.xml")
     config.x.site_name = ENV.fetch("SITE_NAME", "Morning Post")
     config.x.site_url = ENV.fetch("SITE_URL", "https://example.com")
+    config.x.turnstile_site_key = ENV["TURNSTILE_SITE_KEY"]
+    config.x.turnstile_secret_key = ENV["TURNSTILE_SECRET_KEY"]
 
     # Don't generate system test files.
     config.generators.system_tests = nil
